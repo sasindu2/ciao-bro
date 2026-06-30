@@ -1,0 +1,24 @@
+.system-logo {
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.system-logo--header {
+    width: 170px;
+    height: 78px;
+}
+
+.system-logo--admin {
+    width: 82px;
+    height: 60px;
+    flex: 0 0 auto;
+    border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+    .system-logo--header {
+        width: 155px;
+        height: 72px;
+    }
+}
