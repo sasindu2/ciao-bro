@@ -31,9 +31,10 @@
             empty.remove();
         }
 
-        const card = document.createElement('div');
-        card.className = 'panel';
-        card.innerHTML = `
+        const card = document.createElement('article');
+        card.className = 'order-card';
+        card.dataset.orderId = String(order.id);
+        if (false) card.innerHTML = `
             <div class="stat-row">
                 <div class="stat">
                     <strong>#${order.order_number}</strong>
@@ -48,6 +49,35 @@
             </div>
         `;
 
+        const safeStatus = ['pending', 'preparing', 'completed', 'cancelled'].includes(order.status)
+            ? order.status
+            : 'pending';
+        const createdAt = order.created_at
+            ? new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(order.created_at)).replace(',', ' ·')
+            : '';
+        const total = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(Number(order.grand_total || 0));
+        const orderUrl = `${body.dataset.orderBaseUrl || '/admin/orders'}/${encodeURIComponent(order.id)}`;
+
+        card.innerHTML = '';
+        const makeElement = (tag, className, value) => {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            if (value !== undefined) element.textContent = value;
+            return element;
+        };
+        const main = makeElement('div', 'order-card__main');
+        const titleRow = makeElement('div', 'order-card__title-row');
+        const title = makeElement('div');
+        title.append(makeElement('strong', '', `#${order.order_number}`), makeElement('span', 'order-card__customer', order.customer || 'Guest'));
+        titleRow.append(title, makeElement('span', `order-status order-status--${safeStatus}`, safeStatus));
+        const details = makeElement('div', 'order-card__details');
+        details.append(makeElement('span', '', order.phone_number || 'No phone number'), makeElement('span', '', createdAt));
+        main.append(titleRow, details);
+        const side = makeElement('div', 'order-card__side');
+        const link = makeElement('a', 'order-card__view', 'Open order →');
+        link.href = orderUrl;
+        side.append(makeElement('strong', '', total), link);
+        card.append(main, side);
         target.prepend(card);
         document.body.classList.add('new-order-flash');
         window.setTimeout(() => body.classList.remove('new-order-flash'), 800);

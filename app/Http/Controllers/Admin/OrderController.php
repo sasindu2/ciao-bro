@@ -11,10 +11,18 @@ use Illuminate\View\View;
 
 class OrderController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $status = $request->string('status')->toString();
+
         return view('admin.orders.index', [
-            'orders' => Order::query()->with('customerSession')->latest()->paginate(20),
+            'orders' => Order::query()
+                ->with('customerSession')
+                ->when(in_array($status, ['pending', 'preparing', 'completed', 'cancelled'], true), fn ($query) => $query->where('status', $status))
+                ->latest()
+                ->paginate(20)
+                ->withQueryString(),
+            'activeStatus' => $status,
         ]);
     }
 

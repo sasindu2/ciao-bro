@@ -8,11 +8,14 @@ use App\Http\Controllers\Admin\ItemController as AdminItemController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Customer\OrderingController;
+use App\Http\Controllers\MenuImageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/login', [OrderingController::class, 'createLogin'])->name('customer.login.create');
 Route::get('/', [OrderingController::class, 'index'])->name('home');
 Route::get('/menu', [OrderingController::class, 'menu'])->name('customer.menu');
+Route::get('/menu-items/{item}/image', [MenuImageController::class, 'show'])->name('menu-items.image');
+Route::get('/categories/{category}/image', [MenuImageController::class, 'showCategory'])->name('categories.image');
 Route::get('/cart', [OrderingController::class, 'cartPage'])->name('customer.cart');
 Route::post('/customer/login', [OrderingController::class, 'login'])->name('customer.login');
 Route::post('/customer/logout', [OrderingController::class, 'logout'])->name('customer.logout');
