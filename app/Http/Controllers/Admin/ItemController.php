@@ -16,7 +16,15 @@ class ItemController extends Controller
     {
         return view('admin.items.index', [
             'items' => Item::query()->with('category')->ordered()->get(),
-            'categories' => Category::query()->ordered()->get(),
+            'categories' => Category::query()
+                ->orderByRaw("CASE WHEN type = 'drink' THEN 0 ELSE 1 END")
+                ->ordered()
+                ->get(),
+            'availableCategories' => Category::query()
+                ->visible()
+                ->orderByRaw("CASE WHEN type = 'drink' THEN 0 ELSE 1 END")
+                ->ordered()
+                ->get(),
         ]);
     }
 

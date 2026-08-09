@@ -14,8 +14,7 @@ class StockRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'opening_stock' => ['required', 'integer', 'min:0'],
-            'added_stock' => ['required', 'integer', 'min:0'],
+            'quantity' => ['required', 'integer', 'min:1'],
             'low_stock_threshold' => ['required', 'integer', 'min:0'],
             'note' => ['nullable', 'string', 'max:255'],
         ];

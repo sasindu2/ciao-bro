@@ -39,23 +39,6 @@ class StockService
         ]);
     }
 
-    public function adjustOpeningStock(DrinkStock $stock, int $openingStock, int $addedStock, ?string $note = null): DrinkStock
-    {
-        $stock->update([
-            'opening_stock' => $openingStock,
-            'added_stock' => $addedStock,
-        ]);
-
-        StockMovement::create([
-            'drink_stock_id' => $stock->id,
-            'movement_type' => 'adjustment',
-            'quantity' => $openingStock + $addedStock,
-            'note' => $note ?: 'Stock adjusted by admin',
-        ]);
-
-        return $stock->refresh();
-    }
-
     public function addStock(DrinkStock $stock, int $quantity, ?string $note = null): DrinkStock
     {
         $stock->increment('added_stock', $quantity);

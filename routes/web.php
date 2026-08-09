@@ -10,7 +10,12 @@ use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Customer\OrderingController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/login', [OrderingController::class, 'createLogin'])->name('customer.login.create');
 Route::get('/', [OrderingController::class, 'index'])->name('home');
+Route::get('/menu', [OrderingController::class, 'menu'])->name('customer.menu');
+Route::get('/cart', [OrderingController::class, 'cartPage'])->name('customer.cart');
+Route::post('/customer/login', [OrderingController::class, 'login'])->name('customer.login');
+Route::post('/customer/logout', [OrderingController::class, 'logout'])->name('customer.logout');
 Route::post('/cart/items/{item}', [OrderingController::class, 'addItem'])->name('customer.cart.add');
 Route::delete('/cart/items/{item}', [OrderingController::class, 'removeItem'])->name('customer.cart.remove');
 Route::post('/orders/confirm', [OrderingController::class, 'confirm'])->name('customer.orders.confirm');
@@ -45,6 +50,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
 
         Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/download', [AdminReportController::class, 'download'])->name('reports.download');
 
         Route::get('/stock', [AdminDrinkStockController::class, 'index'])->name('stock.index');
         Route::post('/stock/{item}', [AdminDrinkStockController::class, 'store'])->name('stock.store');

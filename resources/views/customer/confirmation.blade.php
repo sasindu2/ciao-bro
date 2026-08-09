@@ -1,7 +1,7 @@
 @extends('layouts.customer')
 
 @section('content')
-    <div class="grid grid-2">
+    <div class="container confirmation-page grid grid-2">
         <section class="panel stack">
             <div class="item-meta">
                 <div class="stat">
@@ -43,6 +43,14 @@
         </section>
 
         <aside class="stack">
+            <div class="panel">
+                <h2 class="section-title">Customer</h2>
+                <div class="stat">
+                    <strong>{{ $order->customerSession?->display_name ?? 'Guest' }}</strong>
+                    <span class="muted">{{ $order->customerSession?->phone_number ?? 'No phone number' }}</span>
+                </div>
+            </div>
+
             <div class="panel">
                 <h2 class="section-title">Add more later</h2>
                 <p class="muted">This order stays tied to the same customer session, so the guest can return and place another order without losing the history.</p>

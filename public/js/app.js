@@ -38,6 +38,7 @@
                 <div class="stat">
                     <strong>#${order.order_number}</strong>
                     <span class="muted">${order.customer}</span>
+                    <span class="muted">${order.phone_number || 'No phone'}</span>
                 </div>
                 <span class="badge warning">${order.status}</span>
             </div>

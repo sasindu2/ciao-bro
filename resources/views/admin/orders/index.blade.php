@@ -19,7 +19,12 @@
                     @foreach ($orders as $order)
                         <tr>
                             <td>#{{ $order->order_number }}</td>
-                            <td>{{ $order->customerSession?->display_name ?? 'Guest' }}</td>
+                            <td>
+                                <div class="stat">
+                                    <strong>{{ $order->customerSession?->display_name ?? 'Guest' }}</strong>
+                                    <span class="muted">{{ $order->customerSession?->phone_number ?? 'No phone' }}</span>
+                                </div>
+                            </td>
                             <td>{{ $order->created_at?->format('d M Y H:i') }}</td>
                             <td>
                                 <form action="{{ route('admin.orders.status', $order) }}" method="post" class="item-meta">
