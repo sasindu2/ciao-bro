@@ -44,6 +44,7 @@ class DashboardController extends Controller
                 'status' => $order->status,
                 'grand_total' => $order->grand_total,
                 'customer' => $order->customerSession?->display_name ?? 'Guest',
+                'phone_number' => $order->customerSession?->phone_number,
                 'created_at' => $order->created_at?->toIso8601String(),
             ]);
 

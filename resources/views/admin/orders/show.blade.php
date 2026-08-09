@@ -6,7 +6,8 @@
             <div class="item-meta">
                 <div class="stat">
                     <strong>#{{ $order->order_number }}</strong>
-                    <span class="muted">{{ $order->customerSession?->session_key }}</span>
+                    <span class="muted">{{ $order->customerSession?->display_name ?? 'Guest' }}</span>
+                    <span class="muted">{{ $order->customerSession?->phone_number ?? 'No phone number' }}</span>
                 </div>
                 <span class="badge warning">{{ $order->status }}</span>
             </div>

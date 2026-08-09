@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin - {{ config('app.name', 'Ciao Broo') }}</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/logo.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site-background.css') }}">
 </head>
 <body class="app-shell" data-order-feed-url="{{ route('admin.feed') }}" data-last-order-id="{{ $latestOrderId ?? 0 }}">
     <div class="container">
@@ -19,7 +21,7 @@
             </div>
             <form action="{{ route('admin.logout') }}" method="post">
                 @csrf
-                <button class="btn btn-secondary" type="submit">Logout</button>
+                <button class="btn admin-logout" type="submit">Logout</button>
             </form>
         </div>
 

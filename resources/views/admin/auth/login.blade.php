@@ -6,6 +6,7 @@
     <title>Admin Login</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/logo.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site-background.css') }}">
 </head>
 <body class="app-shell">
     <div class="container" style="max-width: 520px; padding-top: 48px;">

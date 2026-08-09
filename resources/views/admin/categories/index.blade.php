@@ -1,55 +1,95 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="grid grid-2">
-        <section class="panel">
-            <h2 class="section-title">Create category</h2>
-            <form action="{{ route('admin.categories.store') }}" method="post" class="stack">
-                @csrf
-                <input class="input" name="name" placeholder="Category name">
-                <select class="select" name="type">
-                    <option value="food">Food</option>
-                    <option value="drink">Drink</option>
-                </select>
-                <input class="input" name="priority" type="number" min="0" value="0" placeholder="Priority">
-                <label class="item-meta">
-                    <span class="muted">Active</span>
-                    <input type="checkbox" name="is_active" value="1" checked>
-                </label>
-                <button class="btn btn-primary" type="submit">Save</button>
-            </form>
-        </section>
+    <section class="panel category-create-panel">
+        <div class="section-heading-admin">
+            <div>
+                <p class="section-kicker">Menu setup</p>
+                <h2 class="section-title">Create a category</h2>
+                <p class="muted">Create categories first. You will choose one when adding each menu item.</p>
+            </div>
+            <a class="btn btn-secondary" href="{{ route('admin.items.index') }}">Manage items</a>
+        </div>
 
-        <section class="panel">
-            <h2 class="section-title">Category list</h2>
-            <div class="stack tight">
-                @foreach ($categories as $category)
-                    <div class="panel" style="margin:0;">
-                        <form action="{{ route('admin.categories.update', $category) }}" method="post" class="stack tight">
-                            @csrf
-                            @method('PATCH')
-                            <input class="input" name="name" value="{{ $category->name }}">
+        <form action="{{ route('admin.categories.store') }}" method="post" class="category-create-form">
+            @csrf
+            <label>
+                <span>Category name</span>
+                <input class="input" name="name" value="{{ old('name') }}" placeholder="e.g. Pasta" required>
+            </label>
+            <label>
+                <span>Menu type</span>
+                <select class="select" name="type">
+                    <option value="food" @selected(old('type') === 'food')>Food</option>
+                    <option value="drink" @selected(old('type') === 'drink')>Drink</option>
+                </select>
+            </label>
+            <label>
+                <span>Display order</span>
+                <input class="input" name="priority" type="number" min="0" value="{{ old('priority', 0) }}" required>
+            </label>
+            <label class="category-toggle">
+                <input type="checkbox" name="is_active" value="1" @checked(old('is_active', true))>
+                <span>Active and available for new items</span>
+            </label>
+            <button class="btn btn-primary" type="submit">Create category</button>
+        </form>
+    </section>
+
+    <section class="panel category-list-panel">
+        <div class="section-heading-admin">
+            <div>
+                <p class="section-kicker">Your menu</p>
+                <h2 class="section-title">Categories <span class="badge">{{ $categories->count() }}</span></h2>
+            </div>
+        </div>
+
+        @forelse ($categories as $category)
+            <details class="category-row">
+                <summary>
+                    <span class="category-row__name">{{ $category->name }}</span>
+                    <span class="badge">{{ ucfirst($category->type) }}</span>
+                    <span class="category-row__items">{{ $category->items_count }} {{ Str::plural('item', $category->items_count) }}</span>
+                    <span class="category-status {{ $category->is_active ? 'category-status--active' : '' }}">{{ $category->is_active ? 'Active' : 'Inactive' }}</span>
+                    <span class="category-row__edit">Edit</span>
+                </summary>
+
+                <div class="category-row__editor">
+                    <form id="category-update-{{ $category->id }}" action="{{ route('admin.categories.update', $category) }}" method="post" class="category-edit-form">
+                        @csrf
+                        @method('PATCH')
+                        <label>
+                            <span>Category name</span>
+                            <input class="input" name="name" value="{{ $category->name }}" required>
+                        </label>
+                        <label>
+                            <span>Menu type</span>
                             <select class="select" name="type">
                                 <option value="food" @selected($category->type === 'food')>Food</option>
                                 <option value="drink" @selected($category->type === 'drink')>Drink</option>
                             </select>
-                            <input class="input" name="priority" type="number" min="0" value="{{ $category->priority }}">
-                            <label class="item-meta">
-                                <span class="muted">Active</span>
-                                <input type="checkbox" name="is_active" value="1" @checked($category->is_active)>
-                            </label>
-                            <div class="item-meta">
-                                <button class="btn btn-secondary" type="submit">Update</button>
-                            </div>
-                        </form>
-                        <form action="{{ route('admin.categories.destroy', $category) }}" method="post" style="margin-top:8px;">
+                        </label>
+                        <label>
+                            <span>Display order</span>
+                            <input class="input" name="priority" type="number" min="0" value="{{ $category->priority }}" required>
+                        </label>
+                        <label class="category-toggle">
+                            <input type="checkbox" name="is_active" value="1" @checked($category->is_active)>
+                            <span>Active and available for new items</span>
+                        </label>
+                    </form>
+                    <div class="category-row__actions">
+                        <button class="btn btn-primary" type="submit" form="category-update-{{ $category->id }}">Save changes</button>
+                        <form action="{{ route('admin.categories.destroy', $category) }}" method="post" onsubmit="return confirm('Delete this category and its items?');">
                             @csrf
                             @method('DELETE')
-                            <button class="btn btn-danger" type="submit">Delete</button>
+                            <button class="btn btn-danger" type="submit">Delete category</button>
                         </form>
                     </div>
-                @endforeach
-            </div>
-        </section>
-    </div>
+                </div>
+            </details>
+        @empty
+            <div class="empty-state">No categories yet. Create your first category above, then add items to it.</div>
+        @endforelse
+    </section>
 @endsection

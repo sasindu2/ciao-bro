@@ -13,6 +13,7 @@ class CustomerSession extends Model
     protected $fillable = [
         'session_key',
         'display_name',
+        'phone_number',
         'table_reference',
         'last_ordered_at',
     ];
@@ -24,5 +25,10 @@ class CustomerSession extends Model
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function hasCustomerDetails(): bool
+    {
+        return filled($this->display_name) && filled($this->phone_number);
     }
 }

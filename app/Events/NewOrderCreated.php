@@ -39,6 +39,7 @@ class NewOrderCreated implements ShouldBroadcastNow
                 'grand_total' => $this->order->grand_total,
                 'confirmed_at' => optional($this->order->confirmed_at)->toIso8601String(),
                 'customer' => $this->order->customerSession?->display_name ?? 'Guest',
+                'phone_number' => $this->order->customerSession?->phone_number,
             ],
         ];
     }

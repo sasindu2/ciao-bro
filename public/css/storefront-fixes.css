@@ -6,3 +6,159 @@ body {
 .page-shell {
     width: auto;
 }
+
+.page-shell--standalone {
+    margin-top: 0;
+    padding-top: 130px;
+}
+
+.category-card {
+    display: block;
+}
+
+.login-screen {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(90deg, #030201 0%, rgba(3, 2, 1, .88) 44%, rgba(3, 2, 1, .22) 100%),
+        url('../images/ciao-hero-pizza.png');
+    background-position: center;
+    background-size: cover;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    align-items: center;
+    padding: 32px 20px;
+}
+
+.login-card {
+    width: min(100%, 430px);
+    margin-left: max(0px, calc((100vw - 1240px) / 2));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px;
+    background: rgba(19, 15, 13, .94);
+    box-shadow: var(--shadow);
+}
+
+.login-card h1 {
+    margin: 5px 0 18px;
+    font-size: 2rem;
+    line-height: 1.15;
+}
+
+.login-card .text-button {
+    display: inline-flex;
+    margin-top: 18px;
+    color: var(--muted);
+}
+
+.system-logo--login {
+    width: 150px;
+    height: auto;
+    margin-bottom: 12px;
+}
+
+.menu-grid--wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cart-page {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.cart-page h1 {
+    margin: 5px 0 0;
+    font-size: 2rem;
+}
+
+.cart-panel--page {
+    position: static;
+    top: auto;
+}
+
+.customer-login {
+    display: grid;
+    gap: 14px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.customer-login h3,
+.customer-login p {
+    margin: 0;
+}
+
+.customer-login h3 {
+    font-size: 1.05rem;
+}
+
+.customer-login p {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.customer-login__form {
+    display: grid;
+    gap: 10px;
+}
+
+.customer-login__form label {
+    display: grid;
+    gap: 5px;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.customer-login__form input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 12px;
+    background: #120e0c;
+    color: #fff;
+    outline: 0;
+}
+
+.customer-login__form input:focus {
+    border-color: var(--red);
+}
+
+.customer-login .text-button {
+    justify-self: start;
+    color: var(--red);
+    padding: 0;
+}
+
+@media(max-width:900px) {
+    .menu-grid--wide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:640px) {
+    .page-shell--standalone {
+        padding-top: 100px;
+    }
+
+    .login-page {
+        align-items: end;
+    }
+
+    .login-card {
+        padding: 22px;
+    }
+
+    .menu-grid--wide {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__inner {
+        align-items: flex-start;
+        padding-top: 88px;
+    }
+}
