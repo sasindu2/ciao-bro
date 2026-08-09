@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\DrinkStock;
 use App\Models\Item;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ItemController extends Controller
@@ -31,7 +32,12 @@ class ItemController extends Controller
     public function store(ItemRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        unset($data['image']);
         $data['is_available'] = $request->boolean('is_available');
+
+        if ($imagePath = $this->storeUploadedImage($request)) {
+            $data['image_path'] = $imagePath;
+        }
 
         $item = Item::create($data);
 
@@ -45,9 +51,19 @@ class ItemController extends Controller
     public function update(ItemRequest $request, Item $item): RedirectResponse
     {
         $data = $request->validated();
+        unset($data['image']);
         $data['is_available'] = $request->boolean('is_available');
 
+        if ($imagePath = $this->storeUploadedImage($request)) {
+            $previousImagePath = $item->image_path;
+            $data['image_path'] = $imagePath;
+        }
+
         $item->update($data);
+
+        if (isset($previousImagePath)) {
+            $this->deleteStoredImage($previousImagePath);
+        }
 
         if ($item->category->type === 'drink') {
             DrinkStock::firstOrCreate(['item_id' => $item->id]);
@@ -58,8 +74,26 @@ class ItemController extends Controller
 
     public function destroy(Item $item): RedirectResponse
     {
+        $imagePath = $item->image_path;
         $item->delete();
+        $this->deleteStoredImage($imagePath);
 
         return back()->with('success', 'Item removed.');
+    }
+
+    private function storeUploadedImage(ItemRequest $request): ?string
+    {
+        if (! $request->hasFile('image')) {
+            return null;
+        }
+
+        return $request->file('image')->store('menu-images', 'local');
+    }
+
+    private function deleteStoredImage(?string $path): void
+    {
+        if ($path && str_starts_with($path, 'menu-images/')) {
+            Storage::disk('local')->delete($path);
+        }
     }
 }

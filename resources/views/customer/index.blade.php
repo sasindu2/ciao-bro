@@ -23,7 +23,11 @@
                 @foreach ($allCategories as $category)
                     @php $categoryIcon = $category->type === 'drink' ? '&#129380;' : (str_contains(strtolower($category->name), 'pizza') ? '&#127829;' : '&#127837;'); @endphp
                     <a class="category-card" href="{{ route('customer.menu') }}">
-                        <span class="category-card__image category-card__image--{{ $category->type }}">{!! $categoryIcon !!}</span>
+                        @if ($category->image_path && str_starts_with($category->image_path, 'category-images/'))
+                            <img class="category-card__image category-card__image--uploaded" src="{{ route('categories.image', $category) }}" alt="{{ $category->name }}">
+                        @else
+                            <span class="category-card__image category-card__image--{{ $category->type }}">{!! $categoryIcon !!}</span>
+                        @endif
                         <strong>{{ $category->name }}</strong>
                         <small>{{ $category->items->count() }} items</small>
                     </a>

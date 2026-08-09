@@ -11,7 +11,7 @@
             <a class="btn btn-secondary" href="{{ route('admin.items.index') }}">Manage items</a>
         </div>
 
-        <form action="{{ route('admin.categories.store') }}" method="post" class="category-create-form">
+        <form action="{{ route('admin.categories.store') }}" method="post" enctype="multipart/form-data" class="category-create-form">
             @csrf
             <label>
                 <span>Category name</span>
@@ -28,6 +28,15 @@
                 <span>Display order</span>
                 <input class="input" name="priority" type="number" min="0" value="{{ old('priority', 0) }}" required>
             </label>
+            <div class="category-form-field--wide image-upload">
+                <span>Category image <em>(optional)</em></span>
+                <label class="image-upload__button" for="create-category-image">
+                    <span>Choose image</span>
+                    <small>JPG, PNG, or WebP · Max 5 MB</small>
+                </label>
+                <input id="create-category-image" class="image-upload__input" name="image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input data-image-name="create-category-image-name">
+                <span id="create-category-image-name" class="image-upload__name">No image selected</span>
+            </div>
             <label class="category-toggle">
                 <input type="checkbox" name="is_active" value="1" @checked(old('is_active', true))>
                 <span>Active and available for new items</span>
@@ -55,7 +64,7 @@
                 </summary>
 
                 <div class="category-row__editor">
-                    <form id="category-update-{{ $category->id }}" action="{{ route('admin.categories.update', $category) }}" method="post" class="category-edit-form">
+                    <form id="category-update-{{ $category->id }}" action="{{ route('admin.categories.update', $category) }}" method="post" enctype="multipart/form-data" class="category-edit-form">
                         @csrf
                         @method('PATCH')
                         <label>
@@ -73,6 +82,18 @@
                             <span>Display order</span>
                             <input class="input" name="priority" type="number" min="0" value="{{ $category->priority }}" required>
                         </label>
+                        <div class="category-form-field--wide image-upload">
+                            <span>Category image <em>(optional)</em></span>
+                            <label class="image-upload__button" for="category-image-{{ $category->id }}">
+                                <span>Replace image</span>
+                                <small>JPG, PNG, or WebP · Max 5 MB</small>
+                            </label>
+                            <input id="category-image-{{ $category->id }}" class="image-upload__input" name="image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input data-image-name="category-image-name-{{ $category->id }}">
+                            <span id="category-image-name-{{ $category->id }}" class="image-upload__name">{{ $category->image_path ? 'Current image will be kept unless replaced.' : 'No image selected' }}</span>
+                            @if ($category->image_path && str_starts_with($category->image_path, 'category-images/'))
+                                <img class="image-upload__preview" src="{{ route('categories.image', $category) }}" alt="Current image for {{ $category->name }}">
+                            @endif
+                        </div>
                         <label class="category-toggle">
                             <input type="checkbox" name="is_active" value="1" @checked($category->is_active)>
                             <span>Active and available for new items</span>

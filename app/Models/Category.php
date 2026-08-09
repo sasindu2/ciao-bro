@@ -15,6 +15,7 @@ class Category extends Model
     protected $fillable = [
         'name',
         'type',
+        'image_path',
         'priority',
         'is_active',
     ];

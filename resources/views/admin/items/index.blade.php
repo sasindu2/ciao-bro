@@ -11,7 +11,7 @@
             <a class="btn btn-secondary" href="{{ route('admin.categories.index') }}">Manage categories</a>
         </div>
 
-        <form action="{{ route('admin.items.store') }}" method="post" class="item-create-form">
+        <form action="{{ route('admin.items.store') }}" method="post" enctype="multipart/form-data" class="item-create-form">
             @csrf
             <label>
                 <span>Category</span>
@@ -37,10 +37,15 @@
                 <span>Description</span>
                 <textarea class="textarea" name="description" rows="3" placeholder="A short menu description">{{ old('description') }}</textarea>
             </label>
-            <label class="item-form-field--wide">
-                <span>Image path <em>(optional)</em></span>
-                <input class="input" name="image_path" value="{{ old('image_path') }}" placeholder="images/menu/margherita.jpg">
-            </label>
+            <div class="item-form-field--wide image-upload">
+                <span>Item image <em>(optional)</em></span>
+                <label class="image-upload__button" for="create-item-image">
+                    <span>Choose image</span>
+                    <small>JPG, PNG, or WebP · Max 5 MB</small>
+                </label>
+                <input id="create-item-image" class="image-upload__input" name="image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input data-image-name="create-item-image-name">
+                <span id="create-item-image-name" class="image-upload__name">No image selected</span>
+            </div>
             <label>
                 <span>Price (EUR)</span>
                 <input class="input" name="price" type="number" step="0.01" min="0" value="{{ old('price') }}" placeholder="0.00" required>
@@ -80,7 +85,7 @@
                 </summary>
 
                 <div class="item-row__editor">
-                    <form id="item-update-{{ $item->id }}" action="{{ route('admin.items.update', $item) }}" method="post" class="item-edit-form">
+                    <form id="item-update-{{ $item->id }}" action="{{ route('admin.items.update', $item) }}" method="post" enctype="multipart/form-data" class="item-edit-form">
                         @csrf
                         @method('PATCH')
                         <label>
@@ -106,10 +111,18 @@
                             <span>Description</span>
                             <textarea class="textarea" name="description" rows="3">{{ $item->description }}</textarea>
                         </label>
-                        <label class="item-form-field--wide">
-                            <span>Image path <em>(optional)</em></span>
-                            <input class="input" name="image_path" value="{{ $item->image_path }}">
-                        </label>
+                        <div class="item-form-field--wide image-upload">
+                            <span>Item image <em>(optional)</em></span>
+                            <label class="image-upload__button" for="item-image-{{ $item->id }}">
+                                <span>Replace image</span>
+                                <small>JPG, PNG, or WebP · Max 5 MB</small>
+                            </label>
+                            <input id="item-image-{{ $item->id }}" class="image-upload__input" name="image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input data-image-name="item-image-name-{{ $item->id }}">
+                            <span id="item-image-name-{{ $item->id }}" class="image-upload__name">{{ $item->image_path ? 'Current image will be kept unless replaced.' : 'No image selected' }}</span>
+                            @if ($item->image_path && str_starts_with($item->image_path, 'menu-images/'))
+                                <img class="image-upload__preview" src="{{ route('menu-items.image', $item) }}" alt="Current image for {{ $item->name }}">
+                            @endif
+                        </div>
                         <label>
                             <span>Price (EUR)</span>
                             <input class="input" name="price" type="number" step="0.01" min="0" value="{{ $item->price }}" required>

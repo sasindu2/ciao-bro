@@ -19,7 +19,11 @@
                 @foreach ($allCategories as $category)
                     @php $categoryIcon = $category->type === 'drink' ? '&#129380;' : (str_contains(strtolower($category->name), 'pizza') ? '&#127829;' : '&#127837;'); @endphp
                     <button class="category-card" type="button" data-category="category-{{ $category->id }}">
-                        <span class="category-card__image category-card__image--{{ $category->type }}">{!! $categoryIcon !!}</span>
+                        @if ($category->image_path && str_starts_with($category->image_path, 'category-images/'))
+                            <img class="category-card__image category-card__image--uploaded" src="{{ route('categories.image', $category) }}" alt="{{ $category->name }}">
+                        @else
+                            <span class="category-card__image category-card__image--{{ $category->type }}">{!! $categoryIcon !!}</span>
+                        @endif
                         <strong>{{ $category->name }}</strong>
                         <small>{{ $category->items->count() }} items</small>
                     </button>
@@ -45,7 +49,11 @@
                             @foreach ($category->items as $item)
                                 <article class="dish-card" data-menu-item data-name="{{ strtolower($item->name . ' ' . $item->description . ' ' . $category->name) }}">
                                     <div class="dish-card__visual dish-card__visual--{{ $type }}">
-                                        <span>{!! $type === 'drink' ? '&#129380;' : '&#127829;' !!}</span>
+                                        @if ($item->image_path && str_starts_with($item->image_path, 'menu-images/'))
+                                            <img class="dish-card__image" src="{{ route('menu-items.image', $item) }}" alt="{{ $item->name }}">
+                                        @else
+                                            <span>{!! $type === 'drink' ? '&#129380;' : '&#127829;' !!}</span>
+                                        @endif
                                         @if ($item->is_available)<small>Available</small>@endif
                                     </div>
                                     <div class="dish-card__body">
